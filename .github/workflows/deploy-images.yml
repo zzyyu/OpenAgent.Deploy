@@ -1,0 +1,43 @@
+name: OpenAgent deployment images
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: Check releases and GHCR without publishing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: openagent-deployment
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'zzyyu/OpenAgent.Deploy' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Test deployment rules and install verified regctl
+        run: |
+          python3 -m unittest discover -s tests -v
+          mkdir -p "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-linux-amd64 -o regctl
+          echo '8dce4cda2c628b0eda89665f7dbaf7fbbeeef0a9cd4b248a31d310ecad447fe6  regctl' | sha256sum -c -
+          chmod +x regctl
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Resolve published versions and Linux AMD64 digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync.py plan "$RUNNER_TEMP/plan.json"
+      - name: Publish missing versions to ACR and verify public access
+        if: ${{ !inputs.check_only }}
+        env:
+          ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+          ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
+        run: python3 scripts/sync.py publish "$RUNNER_TEMP/plan.json"

@@ -1,0 +1,17 @@
+{
+  "openagent-engine": {
+    "project": "OpenAgent",
+    "first": "0.4.0-rc.1",
+    "amd64": "sha256:d9c4c552314f6685b2a91be1395456ad2c51fbe12b137b56e2b08368ab9aae01"
+  },
+  "openagent-router": {
+    "project": "OpenAgent",
+    "first": "0.4.0-rc.1",
+    "amd64": "sha256:b6dea231bf2d77938c26dd84e825bc6da5d99b13c49478d015cc12950356abfe"
+  },
+  "openagent.chat": {
+    "project": "OpenAgent.Chat",
+    "first": "0.4.0-rc.1",
+    "amd64": "sha256:ae05a7e0c3b2bd86f00fa6adbed6f002f5e40fd91d7c1c5e094031e19e982f47"
+  }
+}
