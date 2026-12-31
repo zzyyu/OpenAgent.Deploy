@@ -1,8 +1,8 @@
-# Overlay for the upstream v0.4.0-rc.1 deployment bundle. Override versions independently.
+# Follow stable tags by default. Pin the platform and Chat independently when needed.
 services:
   engine:
-    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent-engine:${OPENAGENT_VERSION:-0.4.0-rc.1}
+    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent-engine:${OPENAGENT_VERSION:-latest}
   router:
-    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent-router:${OPENAGENT_VERSION:-0.4.0-rc.1}
+    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent-router:${OPENAGENT_VERSION:-latest}
   chat:
-    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent.chat:${OPENAGENT_CHAT_VERSION:-0.4.0-rc.1}
+    image: crpi-9lrelt9wwc6e2nch.cn-chengdu.personal.cr.aliyuncs.com/zzyyu-openagent/openagent.chat:${OPENAGENT_CHAT_VERSION:-latest}

@@ -22,7 +22,8 @@ class Rules(TestCase):
         text = (sync.ROOT / "compose.acr.yml").read_text()
         self.assertEqual(text.count("image:"), 3)
         for name, spec in sync.IMAGES.items():
-            self.assertIn(f"{sync.DEST}/{name}:", text)
+            version = "OPENAGENT_CHAT_VERSION" if name == "openagent.chat" else "OPENAGENT_VERSION"
+            self.assertIn(f"{sync.DEST}/{name}:" + "${" + version + ":-latest}", text)
             self.assertEqual(spec["first"], FIRST)
             self.assertTrue(sync.DIGEST.fullmatch(spec["amd64"]))
 
